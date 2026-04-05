@@ -1,0 +1,27 @@
+# PPO CartPole 實驗設定
+# 將所有超參數從程式碼中抽離，方便版控與管理實驗設定
+
+setup:
+  env_id: "CartPole-v1"
+  n_envs: 4                    # 向量化環境並行數
+  seed: 42
+  experiment_name: "ppo_cartpole"
+  save_dir: "./checkpoints"
+  log_dir: "./runs"
+
+training:
+  total_timesteps: 50000
+
+# SB3 PPO 演算法超參數
+ppo:
+  policy: "MlpPolicy"
+  learning_rate: 0.0003
+  n_steps: 1024
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  device: "auto"              # "auto", "cpu", "cuda"
